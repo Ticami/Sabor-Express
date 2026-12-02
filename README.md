@@ -1,5 +1,24 @@
-Sabor Express
-=============
+# 🍽️ Sabor Express — Otimizador de Rotas de Entrega
+
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3-000000?logo=flask)
+![Folium](https://img.shields.io/badge/Folium-mapas-77B829)
+![Plotly](https://img.shields.io/badge/Plotly-grafo-3F4F75?logo=plotly&logoColor=white)
+![Licença](https://img.shields.io/badge/uso-educacional-lightgrey)
+
+Aplicativo web que descobre uma **boa ordem de visita** para várias entregas, saindo e voltando ao ponto da loja. Modela o problema como um **caixeiro viajante (TSP)** e resolve com heurísticas clássicas (vizinho mais próximo + 2-opt).
+
+![Demonstração](docs/demo.gif)
+
+## O que dá para ver
+
+| Cadastro dos pontos | Rota calculada |
+|---|---|
+| ![Cadastro](docs/cadastro.png) | ![Resultado](docs/resultado.png) |
+
+No exemplo acima, 8 entregas em São Paulo viram uma rota de **25,4 km (≈ 51 min)**, com mapa interativo, grafo e tabela de ordem. As coordenadas da base de exemplo são fictícias (`data/enderecos.csv`).
+
+---
 
 Aplicativo web (Flask) para geração de rotas de entrega, iniciando e finalizando no ponto da loja (depósito). Exibe a ordem da rota, um mapa com o traçado, um grafo simples e permite exportar a rota como CSV.
 

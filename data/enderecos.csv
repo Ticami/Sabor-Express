@@ -1,3 +1,9 @@
 id,nome,endereco,latitude,longitude,selecionado
-1,Cliente A,Rua Exemplo 100,-23.55092,-46.65331,true
-2,Cliente B,Av. Central 200,-23.559,-46.635,true
+1,Cliente A,Av. Paulista 1000,-23.5614,-46.6559,true
+2,Cliente B,Rua Augusta 500,-23.5555,-46.6590,true
+3,Cliente C,Rua Oscar Freire 300,-23.5617,-46.6692,true
+4,Cliente D,Av. Brigadeiro Faria Lima 2000,-23.5760,-46.6890,true
+5,Cliente E,Rua Vergueiro 1500,-23.5750,-46.6400,true
+6,Cliente F,Av. Ibirapuera 3000,-23.6000,-46.6650,true
+7,Cliente G,Rua da Consolação 2200,-23.5530,-46.6620,true
+8,Cliente H,Av. Rebouças 900,-23.5640,-46.6720,true
