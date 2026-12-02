@@ -87,6 +87,8 @@ python -m app.web
 ```
 Acesse `http://localhost:8000`.
 
+Por segurança o servidor escuta só em `127.0.0.1` e com o modo debug desligado. Para mudar: `SABOR_HOST`, `SABOR_PORT` e `SABOR_DEBUG=1` (só em desenvolvimento).
+
 3) Uso:
 - Preencha dados do Sabor Express (nome/lat/lon), endereço opcional e velocidade (km/h).
 - Adicione/edite/exclua pontos e marque `selecionado` para entrar na rota.

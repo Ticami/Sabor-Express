@@ -227,4 +227,9 @@ def save_points():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8000, debug=True)
+    # Debug e acesso pela rede ficam desligados por padrão (o modo debug permite executar código remotamente).
+    app.run(
+        host=os.environ.get("SABOR_HOST", "127.0.0.1"),
+        port=int(os.environ.get("SABOR_PORT", "8000")),
+        debug=os.environ.get("SABOR_DEBUG") == "1",
+    )
