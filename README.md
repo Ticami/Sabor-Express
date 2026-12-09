@@ -4,7 +4,7 @@
 ![Flask](https://img.shields.io/badge/Flask-3-000000?logo=flask)
 ![Folium](https://img.shields.io/badge/Folium-mapas-77B829)
 ![Plotly](https://img.shields.io/badge/Plotly-grafo-3F4F75?logo=plotly&logoColor=white)
-![Licença](https://img.shields.io/badge/uso-educacional-lightgrey)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
 Aplicativo web que descobre uma **boa ordem de visita** para várias entregas, saindo e voltando ao ponto da loja. Modela o problema como um **caixeiro viajante (TSP)** e resolve com heurísticas clássicas (vizinho mais próximo + 2-opt).
 
@@ -124,7 +124,7 @@ Sinônimos aceitos (case-insensitive): `endereco/address/rua`, `lat/latitude`, `
 
 Licença
 -------
-Uso educacional/demonstração.
+MIT — veja [LICENSE](LICENSE).
 
 <!-- last-filter:manual-review:start -->
 ## Limites e o que revisar manualmente
