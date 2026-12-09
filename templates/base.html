@@ -38,6 +38,9 @@
       </div>
     </nav>
     <div class="container my-4">
+      {% if aviso %}
+        <div class="alert alert-warning" role="alert">{{ aviso }}</div>
+      {% endif %}
       {% if error %}
         <div class="alert alert-danger" role="alert">{{ error }}</div>
       {% endif %}

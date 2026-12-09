@@ -1,14 +1,16 @@
 from typing import List, Sequence
 
+from app.core.geo import route_distance_km
+
 
 def _nearest_neighbor(dm: Sequence[Sequence[float]], start: int, nodes: Sequence[int]) -> List[int]:
     unvisited = set(nodes)
-    if start in unvisited:
-        unvisited.remove(start)
+    unvisited.discard(start)
     route = [start]
     current = start
     while unvisited:
-        nxt = min(unvisited, key=lambda j: dm[current][j])
+        # Desempate pelo menor índice: o resultado é o mesmo a cada execução.
+        nxt = min(unvisited, key=lambda j: (dm[current][j], j))
         route.append(nxt)
         unvisited.remove(nxt)
         current = nxt
@@ -16,43 +18,37 @@ def _nearest_neighbor(dm: Sequence[Sequence[float]], start: int, nodes: Sequence
 
 
 def _two_opt(route: List[int], dm: Sequence[Sequence[float]]) -> List[int]:
-    improved = True
+    """Refino 2-opt sobre um ciclo (primeiro e último nó iguais).
+
+    Troca as arestas (a,b) e (c,d) por (a,c) e (b,d) quando isso encurta o caminho. O ganho é calculado só com as
+    quatro arestas envolvidas (O(1) por troca), sem recalcular a rota inteira a cada tentativa.
+    """
     n = len(route)
     if n <= 4:
         return route
-    best_route = route[:]
-    best_cost = _route_cost(best_route, dm)
+    best = route[:]
+    improved = True
     while improved:
         improved = False
         for i in range(1, n - 2):
             for k in range(i + 1, n - 1):
-                new_route = best_route[:i] + best_route[i:k + 1][::-1] + best_route[k + 1:]
-                new_cost = _route_cost(new_route, dm)
-                if new_cost + 1e-9 < best_cost:
-                    best_route = new_route
-                    best_cost = new_cost
+                a, b = best[i - 1], best[i]
+                c, d = best[k], best[k + 1]
+                if dm[a][c] + dm[b][d] - dm[a][b] - dm[c][d] < -1e-9:
+                    best[i:k + 1] = best[i:k + 1][::-1]
                     improved = True
-        n = len(best_route)
-    return best_route
-
-
-def _route_cost(route: List[int], dm: Sequence[Sequence[float]]) -> float:
-    cost = 0.0
-    for i in range(len(route) - 1):
-        cost += float(dm[route[i]][route[i + 1]])
-    return cost
+    return best
 
 
 def solve_tsp_cycle(dm: Sequence[Sequence[float]], selected_nodes: Sequence[int], start: int = 0) -> List[int]:
-    if not selected_nodes:
+    """Ciclo que sai de `start`, passa por todos os `selected_nodes` e volta a `start`."""
+    nodes = [n for n in dict.fromkeys(selected_nodes) if n != start]
+    if not nodes:
         return [start, start]
-    nodes = [start] + [n for n in selected_nodes if n != start]
-    route = _nearest_neighbor(dm, start, nodes)
-    if route[0] != start:
-        route = [start] + route
-    if route[-1] != start:
-        route.append(start)
-    route = _two_opt(route, dm)
-    if route[-1] != start:
-        route.append(start)
-    return route
+    route = _nearest_neighbor(dm, start, [start] + nodes)
+    route.append(start)
+    return _two_opt(route, dm)
+
+
+def route_cost(route: Sequence[int], dm: Sequence[Sequence[float]]) -> float:
+    return route_distance_km(route, dm)

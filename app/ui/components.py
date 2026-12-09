@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 import math
 from typing import List, Sequence, Tuple
 
@@ -26,8 +27,8 @@ def make_route_map(
         color = "red" if i == 0 else "blue"
         folium.Marker(
             location=(lat, lon),
-            tooltip=f"{i}: {names[i]}",
-            popup=f"{names[i]}\n({lat:.5f}, {lon:.5f})",
+            tooltip=html.escape(f"{i}: {names[i]}"),
+            popup=f"{html.escape(names[i])}<br>({lat:.5f}, {lon:.5f})",
             icon=folium.Icon(color=color, icon="cutlery" if i == 0 else "info-sign"),
         ).add_to(m)
 
@@ -62,7 +63,7 @@ def make_graph_figure(coords: Sequence[Tuple[float, float]], names: Sequence[str
             x=lons,
             y=lats,
             mode="markers+text",
-            text=[f"{i}: {names[i]}" for i in range(len(coords))],
+            text=[html.escape(f"{i}: {names[i]}") for i in range(len(coords))],
             textposition="top center",
             marker=dict(size=[12 if i == 0 else 8 for i in range(len(coords))], color=["red" if i == 0 else "blue" for i in range(len(coords))]),
             showlegend=False,

@@ -53,7 +53,7 @@ graph LR
 Resultados, eficiência, limitações e melhorias
 ---------------------------------------------
 - Resultados: NN + 2‑OPT gera rotas curtas rapidamente e melhora muito em relação a uma ordem arbitrária.
-- Eficiência: NN é O(n^2); 2‑OPT costuma terminar em ms/s para dezenas/baixas centenas de pontos, adequado ao uso diário.
+- Eficiência: NN é O(n^2). O 2‑OPT calcula o ganho de cada troca só com as quatro arestas envolvidas, sem refazer a soma da rota inteira; 100 paradas resolvem em menos de 1 s. A ordem é determinística (empates resolvidos pelo menor índice).
 - Limitações:
   - Não trata janelas de tempo, capacidades ou múltiplos entregadores (VRP).
   - OSRM público pode ter limites; quando indisponível, o mapa usa linhas retas (Haversine) só para visualização.
@@ -73,7 +73,8 @@ Estrutura do projeto
 - `app/ui/components.py` — mapa Folium e grafo Plotly.
 - `templates/` — páginas HTML (tema escuro): `index.html`, `result.html`, `base.html`.
 - `data/enderecos.csv` — base de exemplo e persistência dos cadastros.
-- `requirements.txt` — dependências.
+- `tests/` — testes automatizados (pytest).
+- `requirements.txt` / `requirements-dev.txt` — dependências do app e dos testes.
 
 Como executar
 -------------
@@ -95,6 +96,23 @@ Por segurança o servidor escuta só em `127.0.0.1` e com o modo debug desligado
 - (Opcional) marque “traçar rota pelas ruas (OSRM)” para desenhar o trajeto real no mapa.
 - Clique em “Calcular melhor rota” para ver ordem, totais, mapa e grafo; baixe o CSV.
 - Clique em “Salvar cadastros” para gravar `data/enderecos.csv` e reutilizar depois.
+
+Validações e limites
+--------------------
+- Latitude (−90 a 90), longitude (−180 a 180) e velocidade (1 a 200 km/h) são conferidas; vírgula decimal (`-23,55`) é aceita. Erros voltam para a tela com a mensagem, sem perder os pontos cadastrados.
+- Ponto selecionado sem coordenada válida é recusado, em vez de ser ignorado em silêncio.
+- No máximo 100 paradas por rota (limite prático do OSRM público) e 1 MB por envio.
+- Se o OSRM estiver fora do ar, a rota é calculada em linha reta e a tela avisa.
+- Nomes digitados pelo usuário são escapados no mapa, no grafo e na tabela, e o CSV exportado neutraliza fórmulas (`=`, `+`, `-`, `@`) para abrir seguro no Excel.
+- “Salvar cadastros” regrava só as colunas conhecidas, depois de validar o CSV.
+
+Testes
+------
+```
+pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest
+```
+Cobrem Haversine, ciclo válido da rota, comparação com a força bruta (a heurística fica a menos de 10% do ótimo em 8 pontos), leitura de CSV, validações e as rotas web (sem acessar a internet).
 
 Formato de CSV
 --------------
