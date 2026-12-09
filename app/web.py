@@ -43,6 +43,8 @@ app.config["CSV_PATH"] = os.path.join(DATA_DIR, "enderecos.csv")
 def _security_headers(resp):
     resp.headers.setdefault("X-Content-Type-Options", "nosniff")
     resp.headers.setdefault("Referrer-Policy", "no-referrer")
+    resp.headers.setdefault("X-Frame-Options", "DENY")  # nenhuma página deste app precisa ser exibida dentro de outro site
+    resp.headers["Server"] = "Sabor-Express"             # não revela versões do Werkzeug/Python
     return resp
 
 

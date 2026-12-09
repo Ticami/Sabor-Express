@@ -125,3 +125,20 @@ Sinônimos aceitos (case-insensitive): `endereco/address/rua`, `lat/latitude`, `
 Licença
 -------
 Uso educacional/demonstração.
+
+<!-- last-filter:manual-review:start -->
+## Limites e o que revisar manualmente
+
+As verificações automáticas (`security_scan`, `supply_chain`, `audit`) são heurísticas: acham erros comuns, mas não provam que o app é seguro. Antes de expor este projeto, teste na mão:
+
+- **Sem autenticação.** Este projeto não tem login: não exponha além da sua máquina/rede e não guarde dados pessoais reais enquanto não houver controle de acesso.
+- **Requisições feitas pelo servidor.** Em todo campo que faz o servidor buscar uma URL, tente `http://127.0.0.1:PORTA/`, `http://localhost/` e `http://169.254.169.254/`. Devem ser recusadas.
+- **Números e corridas.** Envie `0`, valores negativos e enormes em campos numéricos (quantidade, valor, desconto, limites), e dispare a mesma requisição duas vezes ao mesmo tempo em tudo o que gasta ou conta algo (saldo, estoque, cupons, cotas), por exemplo com `curl` em dois terminais.
+- **Injeção.** Coloque `'`, `"` e `;` em todo campo de texto e parâmetro de URL; nada deve dar erro nem mudar o comportamento.
+- **Site no ar.** Depois de publicar, rode `last-filter probe https://seu-site --i-own-this` e confirme que `/.env`, `/.git`, `/docs` e consoles de debug não respondem.
+- **Dependências.** Rode `last-filter supply-chain . --osv` (envia nomes e versões dos pacotes ao OSV.dev) ou `pip-audit` / `npm audit` com frequência.
+
+Resultado automático: 0 alto(s), 1 médio(s), 1 baixo(s) quando esta seção foi gerada.
+
+Fora do alcance destas ferramentas: suas regras de negócio, configuração de serviços de terceiros (painel do banco, provedor de pagamento, permissões na nuvem) e tudo o que só aparece em execução com dados reais.
+<!-- last-filter:manual-review:end -->
